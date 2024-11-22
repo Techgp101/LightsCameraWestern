@@ -1,0 +1,107 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+
+public class Shooting : MonoBehaviour
+{
+    [SerializeField] Transform firePoint;
+    [SerializeField] GameObject bulletPrefab;
+    [SerializeField] bool reloading = false;
+    [SerializeField] bool canShoot = true;
+    [SerializeField] float shootCooldown;
+    [SerializeField] float shootCooldownMax;
+
+    [SerializeField] int currentAmmo;
+    [SerializeField] int maxAmmo;
+
+    [SerializeField] Vector2 mousePos;
+    [SerializeField] TMP_Text ammoText;
+
+    [SerializeField] Camera cam;
+
+    private Vector2 lookDir;
+
+    Player player;
+
+    Rigidbody2D rb;
+
+    Animator animator;
+
+    public float bulletForce = 20f;
+
+    private void Start()
+    {
+        player = GetComponent<Player>();
+        rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+
+        canShoot = true;
+        currentAmmo = maxAmmo;
+    }
+    // Update is called once per frame
+    void Update()
+    {
+        mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
+
+        if (Input.GetButtonDown("Fire1") && canShoot && currentAmmo > 0)
+        {
+            //Shoot();
+            StartCoroutine(Shoot());
+        }
+        if(Input.GetKeyDown(KeyCode.R) || currentAmmo <= 0 && !reloading)
+        {
+            StartCoroutine(Reload());
+        }
+
+        if(shootCooldown > 0)
+        {
+            shootCooldown -= Time.deltaTime;
+            canShoot = false;
+        }
+        else
+        {
+            canShoot = true;
+        }
+
+        UpdateAmmoText();
+    }
+
+    private void FixedUpdate()
+    {
+        lookDir = mousePos - rb.position;
+        float angle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg - 90f;
+        //rb.rotation = angle;
+    }
+
+    IEnumerator Shoot()
+    {
+        animator.SetTrigger("shoot");
+
+        currentAmmo--;
+
+        yield return new WaitForSeconds(0.125f);
+
+        shootCooldown = shootCooldownMax;
+
+        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        Rigidbody2D bulletRB = bullet.GetComponent<Rigidbody2D>();
+
+        //bulletRB.AddForce(firePoint.up * bulletForce, ForceMode2D.Impulse);
+        bulletRB.AddForce(firePoint.right * bulletForce, ForceMode2D.Impulse);
+    }
+    IEnumerator Reload()
+    {
+        //StopAllCoroutines();
+        //currentAmmo = 0;
+        reloading = true;
+        animator.SetTrigger("reload");
+        yield return new WaitForSeconds(0.5f);
+        currentAmmo = maxAmmo;
+        reloading = false;
+    }
+    void UpdateAmmoText()
+    {
+        ammoText.text = currentAmmo + " / " + maxAmmo;
+    }
+}
