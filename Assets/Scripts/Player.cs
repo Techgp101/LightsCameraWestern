@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
+    [SerializeField] int HP = 5;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] bool moving = false;
 
@@ -67,5 +68,22 @@ public class Player : MonoBehaviour
         animator.SetFloat("x", movement.x);
         animator.SetFloat("y", movement.y);
         animator.SetBool("moving", moving);
+    }
+
+    void PlayerDied()
+    {
+
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Enemy"))
+        {
+            HP--;
+            if (HP <= 0)
+            {
+                PlayerDied();
+            }
+        }
     }
 }
