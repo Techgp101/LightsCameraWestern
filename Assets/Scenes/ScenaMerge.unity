@@ -245,7 +245,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 10.694611
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -289,12 +289,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_AssetsPPU: 16
-  m_RefResolutionX: 320
-  m_RefResolutionY: 180
+  m_RefResolutionX: 608
+  m_RefResolutionY: 342
   m_UpscaleRT: 1
   m_PixelSnapping: 0
-  m_CropFrameX: 0
-  m_CropFrameY: 0
+  m_CropFrameX: 1
+  m_CropFrameY: 1
   m_StretchFill: 0
 --- !u!1 &850394756
 GameObject:
@@ -697,7 +697,6 @@ GameObject:
   - component: {fileID: 1190489807}
   - component: {fileID: 1190489806}
   - component: {fileID: 1190489809}
-  - component: {fileID: 1190489811}
   - component: {fileID: 1190489810}
   m_Layer: 0
   m_Name: Player
@@ -808,7 +807,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   HP: 5
-  moveSpeed: 5
+  moveSpeed: 7.5
   moving: 0
   movement: {x: 0, y: 0}
   mousePos: {x: 0, y: 0}
@@ -835,30 +834,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
---- !u!114 &1190489811
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1190489805}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a4f959649d656d4b9abf6c1e2597c0b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  firePoint: {fileID: 0}
-  bulletPrefab: {fileID: 0}
-  reloading: 0
-  canShoot: 1
-  shootCooldown: 0
-  shootCooldownMax: 0
-  currentAmmo: 0
-  maxAmmo: 0
-  mousePos: {x: 0, y: 0}
-  ammoText: {fileID: 0}
-  cam: {fileID: 0}
-  bulletForce: 20
 --- !u!1 &1733022326
 GameObject:
   m_ObjectHideFlags: 0

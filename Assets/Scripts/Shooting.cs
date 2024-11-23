@@ -27,12 +27,12 @@ public class Shooting : MonoBehaviour
     Rigidbody2D rb;
 
     Animator animator;
-
+    [SerializeField]
     public float bulletForce = 20f;
 
     private void Start()
     {
-        player = GetComponent<Player>();
+        player = GetComponentInParent<Player>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
 
@@ -67,25 +67,49 @@ public class Shooting : MonoBehaviour
         Vector2 gunDirection =  (cam.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
         float angel = Mathf.Asin(gunDirection.x / Mathf.Sqrt(Mathf.Pow(gunDirection.x, 2) + Mathf.Pow(gunDirection.y, 2)));
 
-        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >=0)
+        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >=0 && player.transform.eulerAngles.y == 0)
         {
 
             transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 90 - Mathf.Rad2Deg * angel);
 
         }
-        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0)
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 0)
         {
 
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, -90 + Mathf.Rad2Deg * angel);
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, player.transform.eulerAngles.y, -90 + Mathf.Rad2Deg * angel);
 
         }
-        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0)
+        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 0)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 - (90 + Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 0)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, -180 + (90 + Mathf.Rad2Deg * angel));
+
+        }
+        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 180)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y,180 + (-90 + Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 180)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, player.transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 180)
         {
 
             transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (-90 + Mathf.Rad2Deg * angel));
 
         }
-        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0)
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 180)
         {
 
             transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
