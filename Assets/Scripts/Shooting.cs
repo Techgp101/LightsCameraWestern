@@ -64,6 +64,33 @@ public class Shooting : MonoBehaviour
             canShoot = true;
         }
 
+        Vector2 gunDirection =  (cam.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
+        float angel = Mathf.Asin(gunDirection.x / Mathf.Sqrt(Mathf.Pow(gunDirection.x, 2) + Mathf.Pow(gunDirection.y, 2)));
+
+        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >=0)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 90 - Mathf.Rad2Deg * angel);
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, -90 + Mathf.Rad2Deg * angel);
+
+        }
+        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (-90 + Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0)
+        {
+
+            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
+
+        }
         UpdateAmmoText();
     }
 

@@ -19,6 +19,7 @@ public class Player : MonoBehaviour
 
     Rigidbody2D rb;
     Animator animator;
+    Vector2 seeDirection;
 
     private void Start()
     {
@@ -35,7 +36,7 @@ public class Player : MonoBehaviour
 
         mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
         mirilla.transform.position = mousePos;
-
+        seeDirection = (mousePos - (Vector2)transform.position ).normalized;
         if(movement.magnitude != 0)
         {
             moving = true;
@@ -47,11 +48,12 @@ public class Player : MonoBehaviour
 
         SetAnimator();
 
-        if (movement.x > 0)
+
+        if (seeDirection.x > 0)
         {
             transform.rotation = new Quaternion(0, 0, 0, 0);
         }
-        if (movement.x < 0)
+        if (seeDirection.x < 0)
         {
             transform.rotation = new Quaternion(0, 180, 0, 0);
         }
@@ -65,9 +67,18 @@ public class Player : MonoBehaviour
 
     void SetAnimator()
     {
-        animator.SetFloat("x", movement.x);
-        animator.SetFloat("y", movement.y);
+        animator.SetFloat("x", seeDirection.x);
+        animator.SetFloat("y", seeDirection.y);
         animator.SetBool("moving", moving);
+
+        if(Vector2.Dot(movement,seeDirection) >=0)
+        {
+            animator.SetFloat("DirectionMove", 1);
+        }
+        else if (Vector2.Dot(movement, seeDirection) < 0)
+        {
+            animator.SetFloat("DirectionMove", -1);
+        }
     }
 
     void PlayerDied()
