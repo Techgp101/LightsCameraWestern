@@ -503,12 +503,13 @@ MonoBehaviour:
   canShoot: 1
   shootCooldown: 0
   shootCooldownMax: 0.25
+  shootBufferTime: 0.2
   currentAmmo: 0
   maxAmmo: 6
   mousePos: {x: 0, y: 0}
   ammoText: {fileID: 1112019805}
   cam: {fileID: 519420031}
-  bulletForce: 20
+  bulletForce: 15
 --- !u!50 &968952557
 Rigidbody2D:
   serializedVersion: 4

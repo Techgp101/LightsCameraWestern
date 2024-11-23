@@ -11,6 +11,9 @@ public class Shooting : MonoBehaviour
     [SerializeField] bool canShoot = true;
     [SerializeField] float shootCooldown;
     [SerializeField] float shootCooldownMax;
+    [SerializeField]
+    private float shootBufferTime = 0.2f;
+    private float shootBufferCount;
 
     [SerializeField] int currentAmmo;
     [SerializeField] int maxAmmo;
@@ -44,10 +47,11 @@ public class Shooting : MonoBehaviour
     {
         mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
 
-        if (Input.GetButtonDown("Fire1") && canShoot && currentAmmo > 0)
+        if (Input.GetButtonDown("Fire1"))
         {
+            shootBufferCount = shootBufferTime;
             //Shoot();
-            StartCoroutine(Shoot());
+
         }
         if(Input.GetKeyDown(KeyCode.R) || currentAmmo <= 0 && !reloading)
         {
@@ -62,6 +66,19 @@ public class Shooting : MonoBehaviour
         else
         {
             canShoot = true;
+        }
+
+        if(shootBufferCount > 0 && canShoot && currentAmmo > 0)
+        {
+            Shoot();
+            shootBufferCount = 0;
+
+        }
+        else if(shootBufferCount > 0)
+        {
+
+            shootBufferCount -= Time.deltaTime;
+
         }
 
         Vector2 gunDirection =  (cam.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
@@ -125,13 +142,13 @@ public class Shooting : MonoBehaviour
         //rb.rotation = angle;
     }
 
-    IEnumerator Shoot()
+    private void Shoot()
     {
-        animator.SetTrigger("shoot");
+        animator.Play("GunShoot");
 
         currentAmmo--;
 
-        yield return new WaitForSeconds(0.125f);
+        //yield return new WaitForSeconds(0.125f);
 
         shootCooldown = shootCooldownMax;
 
