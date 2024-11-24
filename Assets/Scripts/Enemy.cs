@@ -8,10 +8,23 @@ public class Enemy : MonoBehaviour
     [SerializeField] int HP = 2;
     [SerializeField] float speed = 2f;
     [SerializeField] Player player;
+
+    [SerializeField] float shootTimer;
+    [SerializeField] float shootCooldown;
+
+    [SerializeField] float bulletSpeed;
+
+    [SerializeField] GameObject enemyBulletPrefab;
+    [SerializeField] GameObject shootingPointEnemy;
+
+    Animator animator;
     // Start is called before the first frame update
     void Start()
     {
         player = FindAnyObjectByType<Player>();
+        animator = GetComponent<Animator>();
+
+        shootTimer = shootCooldown;
     }
 
     // Update is called once per frame
@@ -22,7 +35,52 @@ public class Enemy : MonoBehaviour
             Vector2 direction = (player.transform.position - transform.position).normalized;
 
             transform.position = Vector2.MoveTowards(transform.position, player.transform.position, speed * Time.deltaTime);
-        }   
+        }
+
+        SetAnimationsEnemy();
+        EnemyShoot();
+    }
+
+    void EnemyShoot()
+    {
+        shootTimer -= Time.deltaTime;
+        if(shootTimer < 0)
+        {
+            shootTimer = shootCooldown;
+            Vector2 direction = (player.transform.position - transform.position).normalized;
+
+            GameObject bullet = Instantiate(enemyBulletPrefab, shootingPointEnemy.transform.position, shootingPointEnemy.transform.rotation);
+
+            Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
+
+            rb.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
+        }
+    }
+
+    void SetAnimationsEnemy()
+    {
+        if (player.transform.position.y > transform.position.y)
+        {
+            animator.SetFloat("y", 1);
+        }
+        else
+        {
+            animator.SetFloat("y", -1);
+        }
+
+        if (player.transform.position.x > transform.position.x)
+        {
+            transform.rotation = new Quaternion(0, 0, 0, 0);
+        }
+        else
+        {
+            transform.rotation = new Quaternion(0, 180, 0, 0);
+        }
+    }
+
+    public void DestroyEnemy()
+    {
+        Destroy(this.gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -32,7 +90,11 @@ public class Enemy : MonoBehaviour
             HP--;
             if(HP <= 0)
             {
-                Destroy(this.gameObject);
+                animator.SetTrigger("EnemyDeath");
+            }
+            else
+            {
+                animator.SetTrigger("EnemyHit");
             }
         }
     }

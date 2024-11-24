@@ -132,6 +132,7 @@ public class Shooting : MonoBehaviour
             transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
 
         }
+
         UpdateAmmoText();
     }
 

@@ -11,6 +11,8 @@ public class Spawner : MonoBehaviour
     [SerializeField] float xRange1, xRange2;
     [SerializeField] float yRange1, yRange2;
 
+    [SerializeField] int enemiesToSpawn;
+
     [SerializeField] GameObject enemyPrefab;
     // Start is called before the first frame update
     void Start()
@@ -24,7 +26,7 @@ public class Spawner : MonoBehaviour
         if (isActive)
         {
             spawnTimer -= Time.deltaTime;
-            if(spawnTimer < 0f)
+            if(spawnTimer < 0f && enemiesToSpawn > 0)
             {
                 SpawnEnemy();
                 spawnTimer = maxSpawnTimer;
@@ -34,6 +36,7 @@ public class Spawner : MonoBehaviour
 
     void SpawnEnemy()
     {
+        enemiesToSpawn--;
         float xSpawnPositio = Random.Range(xRange1, xRange2);
         float ySpawnPositio = Random.Range(yRange1, yRange2);
         Transform spawnTransform = transform;

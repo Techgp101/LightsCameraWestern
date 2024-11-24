@@ -81,19 +81,25 @@ public class Player : MonoBehaviour
         }
     }
 
-    void PlayerDied()
+    public void PlayerDied()
     {
-
+        BoxCollider2D playerCollider = GetComponent<BoxCollider2D>();
+        playerCollider.enabled = false;
+        Time.timeScale = 0f;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Enemy"))
+        if (collision.CompareTag("BulletEnemy"))
         {
             HP--;
             if (HP <= 0)
             {
-                PlayerDied();
+                animator.SetTrigger("PlayerDeath");
+            }
+            else
+            {
+                animator.SetTrigger("PlayerHit");
             }
         }
     }
