@@ -13,6 +13,12 @@ public class Bullet : MonoBehaviour
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
     }
+    private void OnDestroy()
+    {
+
+        objP.Pool.Clear();
+        
+    }
 
     // Update is called once per frame
     void Update()

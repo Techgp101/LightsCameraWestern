@@ -41,6 +41,12 @@ public class Shooting : MonoBehaviour
     Animator animator;
     [SerializeField]
     public float bulletForce = 20f;
+    private void OnDestroy()
+    {
+
+        objP?.Pool?.Clear();
+
+    }
 
     private void Start()
     {

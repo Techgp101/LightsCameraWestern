@@ -26,6 +26,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] AudioClip audioShoot;
 
     Animator animator;
+
+    private void OnDestroy()
+    {
+
+        objP?.Pool?.Clear();
+
+    }
     // Start is called before the first frame update
     void Start()
     {

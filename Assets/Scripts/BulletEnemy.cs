@@ -8,6 +8,13 @@ public class BulletEnemy : MonoBehaviour
     private ObjectPoolEnemy objP;
     Animator animator;
     Rigidbody2D rb;
+
+    private void OnDestroy()
+    {
+
+        objP.Pool.Clear();
+
+    }
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -22,7 +29,7 @@ public class BulletEnemy : MonoBehaviour
 
     public void DestroyThisBullet()
     {
-        objP.Pool.Release(this);
+        objP?.Pool?.Release(this);
     }
 
 
