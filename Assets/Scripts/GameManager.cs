@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using Unity.UI;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,14 +19,25 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject player;
 
     [SerializeField] Spawner spawnerDown, spawnerLeft, spawnerRight;
-    [SerializeField] int enemiesToSpawnDown, enemiesToSpawnLeft, enemiesToSpawnRight;
+    [SerializeField] int enemiesToSpawnDown1, enemiesToSpawnLeft1, enemiesToSpawnRight1;
+    [SerializeField] int enemiesToSpawnDown2, enemiesToSpawnLeft2, enemiesToSpawnRight2;
+    [SerializeField] int enemiesToSpawnDown3, enemiesToSpawnLeft3, enemiesToSpawnRight3;
 
-    [SerializeField] GameObject startCanvas, HUDCanvas, endCanvasWIN, endCanvasLOST;
-    [SerializeField] TMP_Text pointsText, winResultPointsText, lostResultPointsText;
+    [SerializeField] GameObject startCanvas, HUDCanvas, endCanvasWIN, endCanvasLOST1, endCanvasLOST2, pauseCanvas;
+    [SerializeField] TMP_Text pointsText, winResultPointsText, lostResultPointsText1, lostResultPointsText2;
+
+    private bool inPauseMenu;
 
     Enemy aux;
+
+    AudioSource audioSource;
+
+    public bool InPauseMenu { get => inPauseMenu; set => inPauseMenu = value; }
+
     void Start()
     {
+        inPauseMenu = false;
+        audioSource = GetComponent<AudioSource>();
         timerEntreRounds = maxTimerEntreRounds;
         rondaActual = 0;
         roundEnded = false;
@@ -34,9 +47,9 @@ public class GameManager : MonoBehaviour
         spawnerDown.IsActive = false;
         spawnerLeft.IsActive = false;
         spawnerRight.IsActive = false;
-        spawnerDown.EnemiesToSpawn = enemiesToSpawnDown;
-        spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft;
-        spawnerRight.EnemiesToSpawn = enemiesToSpawnRight;
+        spawnerDown.EnemiesToSpawn = enemiesToSpawnDown1;
+        spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft1;
+        spawnerRight.EnemiesToSpawn = enemiesToSpawnRight1;
     }
 
     // Update is called once per frame
@@ -46,6 +59,9 @@ public class GameManager : MonoBehaviour
         {
             spawnerLeft.IsActive = false;
             spawnerRight.IsActive = false;
+
+            if(!spawnerDown.IsActive)
+            spawnerDown.EnemiesToSpawn = enemiesToSpawnDown1;
 
             spawnerDown.IsActive = true;
 
@@ -63,23 +79,39 @@ public class GameManager : MonoBehaviour
         {
             spawnerDown.IsActive = false;
 
+            if (!spawnerLeft.IsActive)
+            {
+                spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft2;
+                spawnerRight.EnemiesToSpawn = enemiesToSpawnRight2;
+            }
+
             spawnerLeft.IsActive = true;
             spawnerRight.IsActive = true;
 
-            if (spawnerLeft.EnemiesToSpawn <= 0 && spawnerRight.EnemiesToSpawn <= 0)
+            aux = FindAnyObjectByType<Enemy>();
+            if (spawnerLeft.EnemiesToSpawn <= 0 && spawnerRight.EnemiesToSpawn <= 0 && aux == null)
             {
                 roundEnded = true;
             }
         }
         if(rondaActual == 3)
         {
+            
+            if (!spawnerLeft.IsActive)
+            {
+                spawnerDown.EnemiesToSpawn = enemiesToSpawnDown3;
+                spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft3;
+                spawnerRight.EnemiesToSpawn = enemiesToSpawnRight3;
+            }
+
             spawnerDown.IsActive = true;
             spawnerLeft.IsActive = true;
             spawnerRight.IsActive = true;
 
-            if (spawnerDown.EnemiesToSpawn <= 0 && spawnerLeft.EnemiesToSpawn <= 0 && spawnerRight.EnemiesToSpawn <= 0)
+            aux = FindAnyObjectByType<Enemy>();
+            if (spawnerDown.EnemiesToSpawn <= 0 && spawnerLeft.EnemiesToSpawn <= 0 && spawnerRight.EnemiesToSpawn <= 0 && aux == null)
             {
-                //roundEnded = true;
+                roundEnded = true;
                 rondaActual = 4;
             }
         }
@@ -93,7 +125,7 @@ public class GameManager : MonoBehaviour
             aux = FindAnyObjectByType<Enemy>();
             if(aux == null)
             {
-                winResultPointsText.text = "Conseguiste " + playerPoints + " puntos";
+                winResultPointsText.text = "" + playerPoints + " pts";
                 //Time.timeScale = 0f;
                 player.SetActive(false);
                 endCanvasWIN.SetActive(true);
@@ -105,16 +137,32 @@ public class GameManager : MonoBehaviour
 
         if(roundEnded == true)
         {
-            timerEntreRounds-= Time.deltaTime;
+            spawnerLeft.IsActive = false;
+            timerEntreRounds -= Time.deltaTime;
             if(timerEntreRounds < 0)
             {
-                spawnerDown.EnemiesToSpawn = enemiesToSpawnDown;
-                spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft;
-                spawnerRight.EnemiesToSpawn = enemiesToSpawnRight;
+                //spawnerDown.EnemiesToSpawn = enemiesToSpawnDown;
+                //spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft;
+                //spawnerRight.EnemiesToSpawn = enemiesToSpawnRight;
 
                 rondaActual++;
                 roundEnded = false;
                 timerEntreRounds = maxTimerEntreRounds;
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (!inPauseMenu)
+            {
+                pauseCanvas.GetComponent<Image>().color = Color.white;
+                InPauseMenu = true;
+                pauseCanvas.SetActive(true);
+                Time.timeScale = 0f;
+            }
+            else
+            {
+                StartCoroutine(ResumeGame2());
             }
         }
 
@@ -125,8 +173,30 @@ public class GameManager : MonoBehaviour
         playerPoints += pointsPerEnemy;
     }
 
+    public void ResumeGame()
+    {
+        StartCoroutine(ResumeGame2());
+    }
+
+    IEnumerator ResumeGame2()
+    {
+        pauseCanvas.GetComponent<Image>().color = Color.black;
+        yield return new WaitForSecondsRealtime(0.1f);
+        InPauseMenu = false;
+        pauseCanvas.SetActive(false);
+        Time.timeScale = 1f;
+    }
+
     public void StartGame()
     {
+        StartCoroutine(StartGame2());
+    }
+
+    IEnumerator StartGame2()
+    {
+        startCanvas.GetComponent<Image>().color = Color.black;
+        yield return new WaitForSeconds(0.1f);
+        audioSource.enabled = true;
         player.SetActive(true);
         startCanvas.SetActive(false);
         HUDCanvas.SetActive(true);
@@ -135,11 +205,27 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(0);
     }
 
     public void ExitFunction()
     {
         Application.Quit();
+    }
+
+    public void PlayerDied()
+    {
+        HUDCanvas.SetActive(false);
+        if(rondaActual < 3)
+        {
+            endCanvasLOST1.SetActive(true);
+            lostResultPointsText1.text = "" + playerPoints + " pts";
+        }
+        else
+        {
+            endCanvasLOST2.SetActive(true);
+            lostResultPointsText2.text = "" + playerPoints + " pts";
+        }
     }
 }

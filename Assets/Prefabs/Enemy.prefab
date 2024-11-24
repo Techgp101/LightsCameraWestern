@@ -77,7 +77,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_Sprite: {fileID: 412536683, guid: 98668f4e75d3390499ec6f13860f52ed, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -104,11 +104,14 @@ MonoBehaviour:
   HP: 2
   speed: 2
   player: {fileID: 0}
+  gunTransform: {fileID: 5974522739283291248}
   shootTimer: 0
   shootCooldown: 3
   bulletSpeed: 10
   enemyBulletPrefab: {fileID: 2358949640311906288, guid: 0342b998f85750b42aa04715fdce9a22, type: 3}
   shootingPointEnemy: {fileID: 6787776427798746072}
+  sController: {fileID: 0}
+  audioShoot: {fileID: 8300000, guid: fa2b1a340ce592b49a3c1a17eb474805, type: 3}
 --- !u!61 &8625232071821773091
 BoxCollider2D:
   m_ObjectHideFlags: 0

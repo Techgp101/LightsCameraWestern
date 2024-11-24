@@ -23,6 +23,12 @@ public class Shooting : MonoBehaviour
 
     [SerializeField] Camera cam;
 
+    [SerializeField] GameManager gm;
+
+    [SerializeField] SoundController sController;
+
+    [SerializeField] AudioClip audioReload, audioShoot;
+
     private Vector2 lookDir;
 
     Player player;
@@ -45,95 +51,98 @@ public class Shooting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
-
-        if (Input.GetButtonDown("Fire1"))
+        if (!gm.InPauseMenu)
         {
-            shootBufferCount = shootBufferTime;
-            //Shoot();
+            mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
 
+            if (Input.GetButtonDown("Fire1"))
+            {
+                shootBufferCount = shootBufferTime;
+                //Shoot();
+
+            }
+            if(Input.GetKeyDown(KeyCode.R) || currentAmmo <= 0 && !reloading)
+            {
+                StartCoroutine(Reload());
+            }
+
+            if(shootCooldown > 0)
+            {
+                shootCooldown -= Time.deltaTime;
+                canShoot = false;
+            }
+            else
+            {
+                canShoot = true;
+            }
+
+            if(shootBufferCount > 0 && canShoot && currentAmmo > 0)
+            {
+                Shoot();
+                shootBufferCount = 0;
+
+            }
+            else if(shootBufferCount > 0)
+            {
+
+                shootBufferCount -= Time.deltaTime;
+
+            }
+
+            Vector2 gunDirection =  (cam.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
+            float angel = Mathf.Asin(gunDirection.x / Mathf.Sqrt(Mathf.Pow(gunDirection.x, 2) + Mathf.Pow(gunDirection.y, 2)));
+
+            if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >=0 && player.transform.eulerAngles.y == 0)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 90 - Mathf.Rad2Deg * angel);
+
+            }
+            else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 0)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, -90 + Mathf.Rad2Deg * angel);
+
+            }
+            else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 0)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 - (90 + Mathf.Rad2Deg * angel));
+
+            }
+            else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 0)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, -180 + (90 + Mathf.Rad2Deg * angel));
+
+            }
+            if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 180)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y,180 + (-90 + Mathf.Rad2Deg * angel));
+
+            }
+            else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 180)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
+
+            }
+            else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 180)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (-90 + Mathf.Rad2Deg * angel));
+
+            }
+            else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 180)
+            {
+
+                transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
+
+            }
+
+            UpdateAmmoText();
         }
-        if(Input.GetKeyDown(KeyCode.R) || currentAmmo <= 0 && !reloading)
-        {
-            StartCoroutine(Reload());
-        }
-
-        if(shootCooldown > 0)
-        {
-            shootCooldown -= Time.deltaTime;
-            canShoot = false;
-        }
-        else
-        {
-            canShoot = true;
-        }
-
-        if(shootBufferCount > 0 && canShoot && currentAmmo > 0)
-        {
-            Shoot();
-            shootBufferCount = 0;
-
-        }
-        else if(shootBufferCount > 0)
-        {
-
-            shootBufferCount -= Time.deltaTime;
-
-        }
-
-        Vector2 gunDirection =  (cam.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
-        float angel = Mathf.Asin(gunDirection.x / Mathf.Sqrt(Mathf.Pow(gunDirection.x, 2) + Mathf.Pow(gunDirection.y, 2)));
-
-        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >=0 && player.transform.eulerAngles.y == 0)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 90 - Mathf.Rad2Deg * angel);
-
-        }
-        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 0)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, player.transform.eulerAngles.y, -90 + Mathf.Rad2Deg * angel);
-
-        }
-        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 0)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 - (90 + Mathf.Rad2Deg * angel));
-
-        }
-        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 0)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, -180 + (90 + Mathf.Rad2Deg * angel));
-
-        }
-        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 180)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y,180 + (-90 + Mathf.Rad2Deg * angel));
-
-        }
-        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && player.transform.eulerAngles.y == 180)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, player.transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
-
-        }
-        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 180)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (-90 + Mathf.Rad2Deg * angel));
-
-        }
-        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && player.transform.eulerAngles.y == 180)
-        {
-
-            transform.rotation = Quaternion.Euler(transform.eulerAngles.x, transform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
-
-        }
-
-        UpdateAmmoText();
     }
 
     private void FixedUpdate()
@@ -141,6 +150,25 @@ public class Shooting : MonoBehaviour
         lookDir = mousePos - rb.position;
         float angle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg - 90f;
         //rb.rotation = angle;
+    }
+
+    public void PlayAudioShoot()
+    {
+        
+        float randomPitch = Random.Range(0.8f, 1.2f);
+        AudioSource x = sController.GetComponent<AudioSource>();
+        x.pitch = randomPitch;
+        
+        //x.Stop();
+        sController.PlaySonido(audioShoot);
+    }
+
+    public void PlayAudioReload()
+    {
+        //float randomPitch = Random.Range(0.8f, 1.2f);
+        //AudioSource x = sController.GetComponent<AudioSource>();
+        //x.pitch = randomPitch;
+        sController.PlaySonido(audioReload);
     }
 
     private void Shoot()

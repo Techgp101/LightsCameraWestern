@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] int HP = 2;
     [SerializeField] float speed = 2f;
     [SerializeField] Player player;
+    [SerializeField] Transform gunTransform;
     GameManager gm;
 
     [SerializeField] float shootTimer;
@@ -18,6 +19,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject enemyBulletPrefab;
     [SerializeField] GameObject shootingPointEnemy;
 
+    [SerializeField] SoundController sController;
+
+    [SerializeField] AudioClip audioShoot;
+
     Animator animator;
     // Start is called before the first frame update
     void Start()
@@ -25,6 +30,7 @@ public class Enemy : MonoBehaviour
         player = FindAnyObjectByType<Player>();
         gm = FindAnyObjectByType<GameManager>();
         animator = GetComponent<Animator>();
+        sController = FindAnyObjectByType<SoundController>();
 
         shootTimer = shootCooldown;
     }
@@ -41,6 +47,63 @@ public class Enemy : MonoBehaviour
 
         SetAnimationsEnemy();
         EnemyShoot();
+
+       GirarGun();
+    }
+
+    void GirarGun()
+    {
+        Vector2 gunDirection = (player.transform.position - gunTransform.position).normalized;
+        float angel = Mathf.Asin(gunDirection.x / Mathf.Sqrt(Mathf.Pow(gunDirection.x, 2) + Mathf.Pow(gunDirection.y, 2)));
+
+        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >= 0 && transform.eulerAngles.y == 0)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, 90 - Mathf.Rad2Deg * angel);
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && transform.eulerAngles.y == 0)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, -90 + Mathf.Rad2Deg * angel);
+
+        }
+        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && transform.eulerAngles.y == 0)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, 180 - (90 + Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && transform.eulerAngles.y == 0)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, -180 + (90 + Mathf.Rad2Deg * angel));
+
+        }
+        if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) >= 0 && transform.eulerAngles.y == 180)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, 180 + (-90 + Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) >= 0 && transform.eulerAngles.y == 180)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) >= 0 && Mathf.Sign(gunDirection.x) < 0 && transform.eulerAngles.y == 180)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, 180 + (-90 + Mathf.Rad2Deg * angel));
+
+        }
+        else if (Mathf.Sign(gunDirection.y) < 0 && Mathf.Sign(gunDirection.x) < 0 && transform.eulerAngles.y == 180)
+        {
+
+            gunTransform.rotation = Quaternion.Euler(gunTransform.eulerAngles.x, gunTransform.eulerAngles.y, 180 + (90 - Mathf.Rad2Deg * angel));
+
+        }
     }
 
     void EnemyShoot()
@@ -56,6 +119,11 @@ public class Enemy : MonoBehaviour
             Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
 
             rb.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
+
+            float randomPitch = Random.Range(0.8f, 1.2f);
+            AudioSource x = sController.GetComponent<AudioSource>();
+            x.pitch = randomPitch;
+            sController.PlaySonido(audioShoot);
         }
     }
 

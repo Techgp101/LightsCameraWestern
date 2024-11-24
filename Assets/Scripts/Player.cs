@@ -16,6 +16,10 @@ public class Player : MonoBehaviour
     [SerializeField] GameObject gunObject;
 
     [SerializeField] Camera cam;
+    [SerializeField] GameManager gm;
+    [SerializeField] SoundController sController;
+
+    [SerializeField] AudioClip audioPasos;
 
     Rigidbody2D rb;
     Animator animator;
@@ -31,31 +35,34 @@ public class Player : MonoBehaviour
     void Update()
     {
         //Inputs
-        movement.x = Input.GetAxisRaw("Horizontal");
-        movement.y = Input.GetAxisRaw("Vertical");
-
-        mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
-        //mirilla.transform.position = mousePos;
-        seeDirection = (mousePos - (Vector2)transform.position ).normalized;
-        if(movement.magnitude != 0)
+        if (!gm.InPauseMenu)
         {
-            moving = true;
-        }
-        else
-        {
-            moving = false;
-        }
+            movement.x = Input.GetAxisRaw("Horizontal");
+            movement.y = Input.GetAxisRaw("Vertical");
 
-        SetAnimator();
+            mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
+            //mirilla.transform.position = mousePos;
+            seeDirection = (mousePos - (Vector2)transform.position ).normalized;
+            if(movement.magnitude != 0)
+            {
+                moving = true;
+            }
+            else
+            {
+                moving = false;
+            }
+
+            SetAnimator();
 
 
-        if (seeDirection.x > 0)
-        {
-            transform.rotation = new Quaternion(0, 0, 0, 0);
-        }
-        if (seeDirection.x < 0)
-        {
-            transform.rotation = new Quaternion(0, 180, 0, 0);
+            if (seeDirection.x > 0)
+            {
+                transform.rotation = new Quaternion(0, 0, 0, 0);
+            }
+            if (seeDirection.x < 0)
+            {
+                transform.rotation = new Quaternion(0, 180, 0, 0);
+            }
         }
     }
 
@@ -63,6 +70,14 @@ public class Player : MonoBehaviour
     {
         //Movement   
         rb.MovePosition(rb.position + movement.normalized * moveSpeed * Time.fixedDeltaTime);
+    }
+
+    public void PlayAudioPasos()
+    {
+        float randomPitch = Random.Range(0.8f, 1.2f);
+        AudioSource x = sController.GetComponent<AudioSource>();
+        x.pitch = randomPitch;
+        sController.PlaySonido(audioPasos);
     }
 
     void SetAnimator()
@@ -85,7 +100,9 @@ public class Player : MonoBehaviour
     {
         BoxCollider2D playerCollider = GetComponent<BoxCollider2D>();
         playerCollider.enabled = false;
+        gm.PlayerDied();
         Time.timeScale = 0f;
+        gameObject.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
