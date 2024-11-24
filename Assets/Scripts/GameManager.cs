@@ -1,10 +1,8 @@
-using System;
+
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
-using Unity.UI;
 using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
@@ -126,7 +124,7 @@ public class GameManager : MonoBehaviour
 
 
             aux = FindAnyObjectByType<Enemy>();
-            if (spawnerLeft.EnemiesToSpawn <= 0 && spawnerRight.EnemiesToSpawn <= 0 && aux == null)
+            if (spawnerDown.EnemiesToSpawn <= 0 && spawnerRight.EnemiesToSpawn <= 0 && aux == null)
             {
                 roundEnded = true;
             }
