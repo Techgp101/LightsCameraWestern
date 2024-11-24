@@ -31,5 +31,9 @@ public class BulletEnemy : MonoBehaviour
             rb.velocity = Vector3.zero;
             animator.SetTrigger("hit");
         }
+        else if (collision.CompareTag("wall"))
+        {
+            DestroyThisBullet();
+        }
     }
 }

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
+    [SerializeField]
+    private ObjectPool objP;
     Animator animator;
     Rigidbody2D rb;
     void Start()
@@ -20,7 +22,7 @@ public class Bullet : MonoBehaviour
 
     public void DestroyThisBullet()
     {
-        Destroy(this.gameObject);
+        objP.Pool.Release(this);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -30,6 +32,10 @@ public class Bullet : MonoBehaviour
             //rb.isKinematic = true;
             rb.velocity = Vector3.zero;
             animator.SetTrigger("hit");
+        }
+        else if (collision.CompareTag("wall"))
+        {
+            DestroyThisBullet();
         }
     }
 }

@@ -5,6 +5,9 @@ using TMPro;
 
 public class Shooting : MonoBehaviour
 {
+    [SerializeField]
+    ObjectPool objP;
+
     [SerializeField] Transform firePoint;
     [SerializeField] GameObject bulletPrefab;
     [SerializeField] bool reloading = false;
@@ -181,9 +184,11 @@ public class Shooting : MonoBehaviour
 
         shootCooldown = shootCooldownMax;
 
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        Bullet bullet = objP.Pool.Get();
         Rigidbody2D bulletRB = bullet.GetComponent<Rigidbody2D>();
 
+        bullet.transform.position = firePoint.position;
+        bullet.transform.right = firePoint.right;
         //bulletRB.AddForce(firePoint.up * bulletForce, ForceMode2D.Impulse);
         bulletRB.AddForce(firePoint.right * bulletForce, ForceMode2D.Impulse);
     }
