@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] int HP = 2;
     [SerializeField] float speed = 2f;
     [SerializeField] Player player;
+    GameManager gm;
 
     [SerializeField] float shootTimer;
     [SerializeField] float shootCooldown;
@@ -22,6 +23,7 @@ public class Enemy : MonoBehaviour
     void Start()
     {
         player = FindAnyObjectByType<Player>();
+        gm = FindAnyObjectByType<GameManager>();
         animator = GetComponent<Animator>();
 
         shootTimer = shootCooldown;
@@ -80,6 +82,7 @@ public class Enemy : MonoBehaviour
 
     public void DestroyEnemy()
     {
+        gm.AddPoints();
         Destroy(this.gameObject);
     }
 

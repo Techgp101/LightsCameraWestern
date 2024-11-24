@@ -14,6 +14,10 @@ public class Spawner : MonoBehaviour
     [SerializeField] int enemiesToSpawn;
 
     [SerializeField] GameObject enemyPrefab;
+
+    public bool IsActive { get => isActive; set => isActive = value; }
+    public int EnemiesToSpawn { get => enemiesToSpawn; set => enemiesToSpawn = value; }
+
     // Start is called before the first frame update
     void Start()
     {

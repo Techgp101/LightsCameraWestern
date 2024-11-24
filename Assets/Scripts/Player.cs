@@ -13,7 +13,7 @@ public class Player : MonoBehaviour
 
     private Vector2 lookDir;
 
-    [SerializeField] GameObject mirilla, gunObject;
+    [SerializeField] GameObject gunObject;
 
     [SerializeField] Camera cam;
 
@@ -35,7 +35,7 @@ public class Player : MonoBehaviour
         movement.y = Input.GetAxisRaw("Vertical");
 
         mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
-        mirilla.transform.position = mousePos;
+        //mirilla.transform.position = mousePos;
         seeDirection = (mousePos - (Vector2)transform.position ).normalized;
         if(movement.magnitude != 0)
         {
