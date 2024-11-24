@@ -9,6 +9,17 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField]
+    GameObject cora1;
+    [SerializeField]
+    GameObject cora2;
+    [SerializeField]
+    GameObject cora3;
+    [SerializeField]
+    AudioSource sonidos;
+    [SerializeField]
+    Slider slider;
+
     [SerializeField] int playerPoints;
     [SerializeField] int pointsPerEnemy;
     [SerializeField] int rondaActual;
@@ -36,6 +47,10 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        slider.value = 0.25f;
+
+        cora1.SetActive(true);cora2.SetActive(true);cora3.SetActive(true);
+
         inPauseMenu = false;
         audioSource = GetComponent<AudioSource>();
         timerEntreRounds = maxTimerEntreRounds;
@@ -55,7 +70,26 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(rondaActual == 1)
+        audioSource.volume = slider.value;
+        sonidos.volume = slider.value;
+
+        if (player.GetComponent<Player>().HP1 == 3)
+        {
+            cora1.SetActive(true); cora2.SetActive(true); cora3.SetActive(true);
+        }
+        else if (player.GetComponent<Player>().HP1 == 2)
+        {
+            cora1.SetActive(true); cora2.SetActive(true); cora3.SetActive(false);
+        }
+        else if (player.GetComponent<Player>().HP1 == 1)
+        {
+            cora1.SetActive(true); cora2.SetActive(false); cora3.SetActive(false);
+        }
+        else if (player.GetComponent<Player>().HP1 == 0)
+        {
+            cora1.SetActive(false); cora2.SetActive(false); cora3.SetActive(false);
+        }
+        if (rondaActual == 1)
         {
             spawnerLeft.IsActive = false;
             spawnerRight.IsActive = false;
@@ -79,14 +113,17 @@ public class GameManager : MonoBehaviour
         {
             spawnerDown.IsActive = false;
 
-            if (!spawnerLeft.IsActive)
+            if (!spawnerRight.IsActive)
             {
-                spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft2;
-                spawnerRight.EnemiesToSpawn = enemiesToSpawnRight2;
+                spawnerDown.EnemiesToSpawn = enemiesToSpawnDown3;
+                spawnerLeft.EnemiesToSpawn = enemiesToSpawnLeft3;
+                spawnerRight.EnemiesToSpawn = enemiesToSpawnRight3;
             }
 
-            spawnerLeft.IsActive = true;
+            spawnerDown.IsActive = true;
+            //spawnerLeft.IsActive = true;
             spawnerRight.IsActive = true;
+
 
             aux = FindAnyObjectByType<Enemy>();
             if (spawnerLeft.EnemiesToSpawn <= 0 && spawnerRight.EnemiesToSpawn <= 0 && aux == null)

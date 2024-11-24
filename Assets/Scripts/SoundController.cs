@@ -8,6 +8,7 @@ public class SoundController : MonoBehaviour
    
     public void PlaySonido(AudioClip audioclip)
     {
+
         sonido.PlayOneShot(audioclip);
     }
 }

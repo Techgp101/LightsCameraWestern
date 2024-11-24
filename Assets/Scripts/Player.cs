@@ -25,6 +25,8 @@ public class Player : MonoBehaviour
     Animator animator;
     Vector2 seeDirection;
 
+    public int HP1 { get => HP;}
+
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();

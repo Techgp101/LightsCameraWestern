@@ -6,6 +6,9 @@ using TMPro;
 public class Shooting : MonoBehaviour
 {
     [SerializeField]
+    Animator anim;
+
+    [SerializeField]
     ObjectPool objP;
 
     [SerializeField] Transform firePoint;
@@ -60,6 +63,9 @@ public class Shooting : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+        anim.SetInteger("bullet", currentAmmo);
+
         if (!gm.InPauseMenu)
         {
             mousePos = cam.ScreenToWorldPoint(Input.mousePosition);
@@ -202,6 +208,7 @@ public class Shooting : MonoBehaviour
     {
         //StopAllCoroutines();
         //currentAmmo = 0;
+        anim.SetTrigger("reload");
         reloading = true;
         animator.SetTrigger("reload");
         yield return new WaitForSeconds(0.5f);

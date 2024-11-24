@@ -70,7 +70,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -1279,8 +1279,8 @@ TextureImporter:
       protagonista_37: 541962704
       protagonista_21: 1432485187
       protagonista_40: 261575821
-      protagonista_24: -30127816
       protagonista_6: -1012677724
+      protagonista_24: -30127816
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
