@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae099ce555be58441894816c43df463d, type: 3}
   m_Name: ObjectPool
   m_EditorClassIdentifier: 
-  prefab: {fileID: 0}
+  prefab: {fileID: 2716280985097702218, guid: 75371e926c9bfef449a1f9c3f8ef010d, type: 3}

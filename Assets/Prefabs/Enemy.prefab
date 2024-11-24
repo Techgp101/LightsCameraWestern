@@ -101,6 +101,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bd7537f45745a244a2ddb6d57237496, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  objP: {fileID: 11400000, guid: 021df2772a88e4f48b68b6971bd7d2c4, type: 2}
   HP: 2
   speed: 2
   player: {fileID: 0}

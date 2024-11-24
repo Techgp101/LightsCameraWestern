@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class BulletEnemy : MonoBehaviour
 {
+    [SerializeField]
+    private ObjectPoolEnemy objP;
     Animator animator;
     Rigidbody2D rb;
     void Start()
@@ -20,8 +22,9 @@ public class BulletEnemy : MonoBehaviour
 
     public void DestroyThisBullet()
     {
-        Destroy(this.gameObject);
+        objP.Pool.Release(this);
     }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {

@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    [SerializeField]
+    private ObjectPoolEnemy objP;
     [SerializeField] int HP = 2;
     [SerializeField] float speed = 2f;
     [SerializeField] Player player;
@@ -114,9 +116,15 @@ public class Enemy : MonoBehaviour
             shootTimer = shootCooldown;
             Vector2 direction = (player.transform.position - transform.position).normalized;
 
-            GameObject bullet = Instantiate(enemyBulletPrefab, shootingPointEnemy.transform.position, shootingPointEnemy.transform.rotation);
+            
 
+
+            BulletEnemy bullet = objP.Pool.Get();
             Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
+
+
+            bullet.transform.position = shootingPointEnemy.transform.position;
+            bullet.transform.right = shootingPointEnemy.transform.right;
 
             rb.AddForce(direction * bulletSpeed, ForceMode2D.Impulse);
 

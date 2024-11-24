@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77bf9bc7029af5d4d8c884d6d00e51f5, type: 3}
+  m_Name: ObjectPoolEnemy
+  m_EditorClassIdentifier: 
+  prefab: {fileID: -2985566506744741859, guid: 0342b998f85750b42aa04715fdce9a22, type: 3}
